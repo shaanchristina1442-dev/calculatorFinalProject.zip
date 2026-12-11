@@ -1,42 +1,25 @@
+const inputFields = [
+  { id: "initialInvestment", label: "Initial Investment" },
+  { id: "annualInvestment", label: "Annual Investment" },
+  { id: "expectedReturn", label: "Expected Return" },
+  { id: "duration", label: "Duration" },
+];
 
-export default function UserInput({ userInput, onChange, value, label, onValueChange }) {
+export default function UserInput({ userInput, onChange, value, label }) {
   return (
     <section id = "user-input">
         <div className = "input-group">
-            
-            <p>
-                <input
-                    label = "Initial Investment"
-                    value = {userInput.initialInvestment}
-                    onValueChange = {(newValue) => onChange("initialInvestment", newValue)}
-                />
-            </p>
-
-            <p>
-                <input
-                    label = "Annual Investment"
-                    value = {userInput.annualInvestment}
-                    onValueChange = {(newValue) => onChange("annualInvestment", newValue)}
-                />
-            </p>  
+            {inputFields.map((field) => (
+                <p key = {field.id}>
+                    <label>{field.label}</label>
+                    <input
+                        type = "number"
+                        required value = {userInput[field.id]}
+                        onChange = {(event) => onChange(field.id, event.target.value)}
+                    />
+                </p>
+            ))}  
         </div>
-        <div className = "input-expected">
-            <p>
-                <input  
-                    label = "Expected Return"
-                    value = {userInput.expectedReturn}
-                    onValueChange = {(newValue) => onChange("expectedReturn", newValue)}
-                />
-            </p>
-            <p>
-                <input
-                    label = "Duration"
-                    value = {userInput.duration}
-                    onValueChange = {(newValue) => onChange("duration", newValue)}
-                />
-            </p>
-        </div>
-
     </section>
   );
-}
+}; 
